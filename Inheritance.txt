@@ -1,0 +1,108 @@
+#include<iostream>
+using namespace std;
+
+class Employee {
+    string name;
+    int id;
+    
+    public:
+    
+    void info(){
+    cout<<"Enter Your Name: ";
+    cin>>name;
+    cout<<"Enter your ID: ";
+    cin>>id;
+    }
+    
+} ;
+
+class pmntEmp: public Employee {
+    string reason;
+    int days;
+    float salary,bonus;
+    
+    public :
+    
+    void leave(){
+        cout<<"For how many days do you wish to apply for leave? ";
+        cin>>days;
+        
+        cout<<"Please specify the reason for the same: "<<endl;
+        cin>>reason;
+    }
+    
+    void bonuscalc(){
+        cout<<"What is your Salary? ";
+        cin>>salary;
+        bonus=0.1*salary;
+        cout<<"Your bonus is "<<bonus<<endl;
+        cout<<"Your updated salary will be "<<(bonus+salary)<<endl;
+        
+        
+    }
+};
+
+class partTimeEmp: public Employee {
+    
+    int hourlyRate=80,hours,salary;
+    
+    public:
+    
+    void salcalc() {
+        cout <<"Enter hours you worked: ";
+        cin>>hours;
+        salary=hourlyRate*hours;
+        cout<<"Your total salary will be"<<salary;
+    }
+};
+
+int main(){
+    int choice,option;
+    string ans,ans1;
+    
+    do {
+    cout<<"What type of employee are you?"<<endl;
+    cout<<"1.Permanent Employee"<<endl;
+    cout<<"2.Part Time Employee"<<endl;
+    cout<<"Enter your choice(1/2)"<<endl;
+    cin>>choice;
+    
+    if (choice==1) {
+        pmntEmp pe;
+        pe.info();
+        
+        cout<<"1.Do you want to apply for leave?"<<endl;
+        cout<<"2.Do you want to calculate the bonus?"<<endl;
+        cout<<"Please select an option number(1/2)"<<endl;
+        cin>>option;
+        if (option==1){
+        pe.leave();
+        }
+        else if (option==2){
+        pe.bonuscalc();
+        }
+        
+    }
+    else if (choice==2) {
+        partTimeEmp pt;
+        pt.info();
+        cout<<"Do you want to calculate your salary?(yes/no)"<<endl;
+        cin>>ans;
+        if(ans=="yes"){
+        pt.salcalc();
+        }
+        
+    }
+    
+    else {
+        cout<<"Invalid Choice"<<endl;
+    }
+    
+    cout<<"Do you want to do any other task?(yes/no)"<<endl;
+    cin>>ans1;
+    }
+    while (ans1=="yes");
+    
+    cout<<"Thank You";
+}
+
